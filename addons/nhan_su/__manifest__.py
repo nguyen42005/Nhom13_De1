@@ -20,16 +20,23 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base'],
+    'depends': ['base', 'hr', 'crm', 'project'],
 
     # always loaded
     'data': [
         'security/ir.model.access.csv',
         'views/nhan_vien.xml',
+        'views/res_partner_inherit_views.xml',
+        'views/project_task_inherit_views.xml',
+        'views/crm_stage_inherit_views.xml',
+        'views/crm_lead_inherit_views.xml', # Mới thêm
+        'views/report_views.xml',
         'views/menu.xml',
+        # Data files
+        'data/mail_server_data.xml',
+        'data/mail_template_data.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
-        'demo/demo.xml',
     ],
 }

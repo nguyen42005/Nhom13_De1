@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Kế thừa Form View của Task -->
+        <record id="view_task_form2_inherit_hr" model="ir.ui.view">
+            <field name="name">project.task.form.inherit.hr</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <!-- Thêm trường Employee và thông tin khách hàng vào form -->
+                <xpath expr="//field[@name='user_ids']" position="after">
+                    <!-- Bắt buộc chọn Dự án để tránh tạo Task ẩn -->
+                    <field name="project_id" required="1" options="{'no_create': True}"/> 
+                    <field name="is_near_deadline" invisible="1"/>
+                    <field name="date_deadline" decoration-danger="date_deadline &lt; current_date" decoration-warning="is_near_deadline"/>
+                    <field name="employee_id" options="{'no_create': True}"/>
+                    <field name="partner_phone"/>
+                    <field name="partner_email"/>
+                    <field name="rating" widget="priority"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Kế thừa Tree View của Task -->
+        <record id="view_task_tree2_inherit_hr" model="ir.ui.view">
+            <field name="name">project.task.tree.inherit.hr</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="employee_id" optional="show"/>
+                    <field name="partner_phone" optional="hide"/>
+                </field>
+            </field>
+        </record>
+
+        <!-- Thêm bộ lọc Search -->
+        <record id="view_task_search_form_inherit_hr" model="ir.ui.view">
+            <field name="name">project.task.search.inherit.hr</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_search_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="employee_id"/>
+                </field>
+                <filter name="my_tasks" position="after">
+                    <filter string="Task của Nhân viên này" name="employee_tasks" domain="[('employee_id.user_id', '=', uid)]"/>
+                </filter>
+            </field>
+        </record>
+
+        <!-- Kế thừa Kanban View để hiện màu cảnh báo -->
+        <record id="view_task_kanban_inherit_hr" model="ir.ui.view">
+            <field name="name">project.task.kanban.inherit.hr</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_kanban"/>
+            <field name="arch" type="xml">
+                <!-- Thêm trường is_near_deadline vào danh sách field để dùng trong template -->
+                <field name="name" position="after">
+                    <field name="is_near_deadline"/>
+                </field>
+
+                <!-- Can thiệp vào template QWeb để hiển thị cảnh báo -->
+                <xpath expr="//field[@name='date_deadline']" position="after">
+                    <!-- Hiển thị cảnh báo thủ công nếu sắp đến hạn -->
+                    <span t-if="record.is_near_deadline.raw_value" class="text-warning small fw-bold" style="margin-left: 5px;">
+                        ⚠️ Sắp đến hạn
+                    </span>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Email Template: Thông báo có Task mới -->
+        <record id="email_template_new_task_assigned" model="mail.template">
+            <field name="name">Thông báo Giao việc mới</field>
+            <field name="model_id" ref="project.model_project_task"/>
+            <field name="subject">📌 Việc mới: {{ object.name }} (Hạn: {{ object.date_deadline or 'Chưa chốt' }})</field>
+            <field name="email_from">{{ user.email_formatted }}</field>
+            <field name="email_to">{{ object.employee_id.work_email }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        Xin chào <strong><t t-out="object.employee_id.name or 'Bạn'"/></strong>,<br/><br/>
+                        Bạn vừa được giao một công việc mới trên hệ thống Odoo:<br/>
+                        ________________________________________
+                        <ul>
+                            <li><strong>Công việc:</strong> <t t-out="object.name"/></li>
+                            <li><strong>Dự án:</strong> <t t-out="object.project_id.name"/></li>
+                            <li><strong>Hạn chót:</strong> <span style="color: #e74c3c; font-weight: bold;"><t t-out="object.date_deadline or 'Không có'"/></span></li>
+                            <li><strong>Khách hàng:</strong> <t t-out="object.partner_id.name or 'Nội bộ'"/></li>
+                        </ul>
+                        <br/>
+                        <p>Vui lòng đăng nhập hệ thống để xem chi tiết và thực hiện.</p>
+                        <p style="color: #7f8c8d; font-size: 11px;">(Email tự động từ hệ thống Quản lý)</p>
+                    </p>
+                </div>
+            </field>
+            <!-- Tự động thêm vào ngôn ngữ ngữ cảnh -->
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

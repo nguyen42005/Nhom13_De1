@@ -1,56 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="view_nhan_vien_form" model="ir.ui.view">
-            <field name="name">nhan_vien</field>
-            <field name="model">nhan_vien</field>
+        <!-- Kế thừa Form View của Employee -->
+        <record id="view_employee_form_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.form.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_form"/>
             <field name="arch" type="xml">
-                <form>
-                    <sheet>
-                        <div class="oe_read_only" style="font-size:25px">Nhân viên</div>
-                        <group col="4" string="Thông tin chung">
-                            <field name="ma_dinh_danh"/>
-                            <field name="ngay_sinh"/>
-                            <field name="que_quan"/>
-                            <field name="email"/>
+                <xpath expr="//page[@name='personal_information']" position="after">
+                    <page string="Thông tin bổ sung" name="additional_info">
+                        <group>
+                            <group string="Thông tin định danh">
+                                <field name="so_cccd"/>
+                                <field name="ngay_cap"/>
+                                <field name="noi_cap"/>
+                            </group>
+                            <group string="Địa chỉ">
+                                <field name="que_quan"/>
+                                <field name="avg_rating" widget="priority" readonly="1"/>
+
+                            </group>
                         </group>
-                    </sheet>
-                </form>
+                    </page>
+                </xpath>
+                <!-- Thêm nút Smart Button -->
+                <div name="button_box" position="inside">
+                    <button name="action_view_employee_tasks" 
+                            type="object" 
+                            class="oe_stat_button" 
+                            icon="fa-tasks">
+                        <field name="task_count" widget="statinfo" string="Công việc"/>
+                    </button>
+                </div>
             </field>
         </record>
 
-        <record id="view_nhan_vien_tree" model="ir.ui.view">
-            <field name="name">nhan_vien</field>
-            <field name="model">nhan_vien</field>
+        <!-- Kế thừa Tree View của Employee -->
+        <record id="view_employee_tree_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.tree.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_tree"/>
             <field name="arch" type="xml">
-                <tree>
-                    <field name="ma_dinh_danh"/>
-                    <field name="ngay_sinh"/>
-                    <field name="que_quan"/>
-                    <field name="email"/>
-                </tree>
+                <field name="work_email" position="after">
+                    <field name="so_cccd"/>
+                    <field name="que_quan" optional="hide"/>
+                </field>
             </field>
         </record>
-
-        <record model="ir.ui.view" id="nhan_vien_search">
-            <field name="model">nhan_vien</field>
+        <!-- Kế thừa Search View của Employee -->
+        <record id="view_employee_filter_inherit" model="ir.ui.view">
+            <field name="name">hr.employee.search.inherit</field>
+            <field name="model">hr.employee</field>
+            <field name="inherit_id" ref="hr.view_employee_filter"/>
             <field name="arch" type="xml">
-                <search>
-                    <field name="ma_dinh_danh"/>
-                    <field name="ngay_sinh"/>
-                    <field name="que_quan"/>
-                    <field name="email"/>
-                </search>
+                <field name="name" position="after">
+                    <field name="so_cccd" string="Số CCCD"/>
+                    <field name="que_quan" string="Quê quán"/>
+                </field>
             </field>
         </record>
 
-        <record id="action_nhan_vien" model="ir.actions.act_window">
-            <field name="name">Nhân viên</field>
-            <field name="res_model">nhan_vien</field>
-            <field name="view_mode">tree,form</field>
-            <field name="search_view_id" ref = "nhan_vien_search"/>
-        </record>
+    <!-- Graph View: Biểu đồ KPI -->
+    <record id="view_employee_kpi_graph" model="ir.ui.view">
+        <field name="name">hr.employee.kpi.graph</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <graph string="Biểu đồ KPI Nhân sự" type="bar" sample="1">
+                <field name="name"/>
+                <field name="kpi_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Action mở báo cáo KPI -->
+    <record id="action_employee_kpi_report" model="ir.actions.act_window">
+        <field name="name">Báo cáo KPI</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_employee_kpi_graph"/>
+        <field name="context">{'search_default_group_by_job': 1}</field>
+    </record>
+
+    <!-- Menu con: Báo cáo -->
+    <menuitem 
+        id="menu_hr_kpi_report" 
+        name="Báo cáo KPI 📊" 
+        parent="hr.menu_hr_root" 
+        action="action_employee_kpi_report"
+        sequence="99"/>
     </data>
 </odoo>
-        
-    

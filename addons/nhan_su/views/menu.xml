@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+        <!-- 
         <menuitem
             id="menu_root"
             name="QLNS"
@@ -10,7 +11,8 @@
             id="menu_nhan_vien" 
             parent="menu_root" 
             sequence="1"
-            action="action_nhan_vien"
+            action="hr.open_view_employee_list_my"
         />
+        -->
     </data>
 </odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Kế thừa Form View của Lead/Opportunity -->
+        <record id="crm_lead_view_form_inherit_deadline" model="ir.ui.view">
+            <field name="name">crm.lead.form.inherit.deadline</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+            <field name="arch" type="xml">
+                <!-- Thêm trường date_deadline vào sau trường Doanh thu dự kiến -->
+                <xpath expr="//field[@name='expected_revenue']" position="after">
+                    <field name="date_deadline" string="Ngày chốt (Deadline Task)"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Kế thừa Quick Create Form (Form tạo nhanh ngoài Kanban) -->
+        <record id="quick_create_opportunity_form_inherit_deadline" model="ir.ui.view">
+            <field name="name">crm.lead.form.quick_create.inherit.deadline</field>
+            <field name="model">crm.lead</field>
+            <field name="inherit_id" ref="crm.quick_create_opportunity_form"/>
+            <field name="arch" type="xml">
+                <!-- Tìm cha của expected_revenue (chính là thẻ div o_row) và chèn vào SAU nó -->
+                <xpath expr="//field[@name='expected_revenue']/.." position="after">
+                    <!-- Tự dựng Layout thủ công để không vỡ giao diện -->
+                    <div style="margin-top: 5px;">
+                        <label for="date_deadline" string="Ngày chốt (Deadline)" style="font-weight: bold;"/>
+                        <field name="date_deadline" nolabel="1"/>
+                    </div>
+                    <div style="margin-top: 5px;">
+                        <label for="employee_id" string="Nhân viên phụ trách" style="font-weight: bold;"/>
+                        <field name="employee_id" widget="many2one_avatar_employee" nolabel="1"/>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

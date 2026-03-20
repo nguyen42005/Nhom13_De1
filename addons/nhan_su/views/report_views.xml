@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 1. CHART: Trạng thái công việc (Pie Chart) -->
+        <record id="view_task_status_pie_chart" model="ir.ui.view">
+            <field name="name">project.task.status.pie</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <graph string="Tỷ lệ Trạng thái Công việc" type="pie" sample="1">
+                    <field name="stage_id"/>
+                    <!-- Mặc định đếm số lượng bản ghi (Count) -->
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_report_task_status" model="ir.actions.act_window">
+            <field name="name">Tỷ lệ Trạng thái</field>
+            <field name="res_model">project.task</field>
+            <field name="view_mode">graph,pivot</field>
+            <field name="view_id" ref="view_task_status_pie_chart"/>
+        </record>
+
+        <!-- 2. CHART: Top Khách hàng VIP (Bar Chart theo số lượng Task) -->
+        <record id="view_partner_task_bar_chart" model="ir.ui.view">
+            <field name="name">project.task.partner.bar</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <graph string="Top Khách hàng (Theo khối lượng việc)" type="bar" sample="1">
+                    <field name="partner_id"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_report_top_customer" model="ir.actions.act_window">
+            <field name="name">Top Khách hàng VIP</field>
+            <field name="res_model">project.task</field>
+            <field name="view_mode">graph,pivot</field>
+            <field name="view_id" ref="view_partner_task_bar_chart"/>
+        </record>
+
+        <!-- MENU: Thêm vào menu Báo cáo của Project -->
+        <menuitem id="menu_project_custom_report" 
+                  name="Phân tích &amp; Thống kê 📈" 
+                  parent="project.menu_main_pm" 
+                  sequence="99"/>
+
+        <menuitem id="menu_report_task_status" 
+                  name="Tỷ lệ Trạng thái (Pie)" 
+                  parent="menu_project_custom_report" 
+                  action="action_report_task_status"
+                  sequence="1"/>
+
+        <menuitem id="menu_report_top_customer" 
+                  name="Top Khách hàng (Bar)" 
+                  parent="menu_project_custom_report" 
+                  action="action_report_top_customer"
+                  sequence="2"/>
+    </data>
+</odoo>
